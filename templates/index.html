@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Task Manager</h1>
+      <p class="subtitle">Create, read, update, and delete your tasks.</p>
+
+      <form action="{{ url_for('create_task') }}" method="post" class="create-form">
+        <input type="text" name="content" placeholder="Write a new task..." maxlength="200" required />
+        <button type="submit">Add Task</button>
+      </form>
+
+      <ul class="task-list">
+        {% if tasks %}
+          {% for task in tasks %}
+            <li class="task-item {% if task.done %}done{% endif %}">
+              <form action="{{ url_for('update_task', task_id=task.id) }}" method="post" class="update-form">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" name="done" {% if task.done %}checked{% endif %} />
+                  <span>Done</span>
+                </label>
+                <input type="text" name="content" value="{{ task.content }}" maxlength="200" required />
+                <button type="submit">Update</button>
+              </form>
+
+              <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
+                <button type="submit" class="delete">Delete</button>
+              </form>
+            </li>
+          {% endfor %}
+        {% else %}
+          <li class="empty-state">No tasks yet. Add your first task above.</li>
+        {% endif %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
